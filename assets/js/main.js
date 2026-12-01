@@ -328,6 +328,33 @@
     track.addEventListener('scroll', updateArrows, { passive: true });
     window.addEventListener('resize', updateArrows);
     dragScroll(track);
+         // ---- Автопрокрутка галереи ----
+    (function autoplay() {
+      const DELAY = 4000;   // пауза между сдвигами, мс
+      const RESUME = 8000;  // через сколько мс после касания/клика снова поехать
+      if (reduceMotion) return;
+      let visible = false, hover = false, pausedUntil = 0;
+      const pause = () => { pausedUntil = Date.now() + RESUME; };
+
+      setInterval(() => {
+        if (!visible || hover || document.hidden || Date.now() < pausedUntil) return;
+        if (document.getElementById('lightbox')?.open) return;
+        const max = track.scrollWidth - track.clientWidth - 2;
+        if (track.scrollLeft >= max) { track.scrollTo({ left: 0, behavior: 'smooth' }); return; }
+        const r = track.getBoundingClientRect();
+        const pad = parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0;
+        const nextItem = [...track.children].find((el) => el.getBoundingClientRect().left > r.left + pad + 4);
+        if (nextItem) track.scrollBy({ left: nextItem.getBoundingClientRect().left - r.left - pad, behavior: 'smooth' });
+      }, DELAY);
+
+      new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.4 }).observe(track);
+      if (matchMedia('(hover: hover)').matches) {
+        track.addEventListener('mouseenter', () => { hover = true; });
+        track.addEventListener('mouseleave', () => { hover = false; });
+      }
+      ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach((ev) => track.addEventListener(ev, pause, { passive: true }));
+      [next, prev].forEach((b) => b.addEventListener('click', pause));
+    })();
     updateArrows();
   }
 
