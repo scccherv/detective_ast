@@ -49,40 +49,13 @@ window.SITE_CONFIG = {
 
     // ===== Понедельник =====
     {
-      day: "Пн", date: "02.12",
+      day: "Вс", date: "20.12",
       times: [
-        { time: "17:30", url: "https://example.com/bilet-0212-1730" },
-        { time: "20:30", url: "https://example.com/bilet-0212-2030" },
+        { time: "17:00", url: "https://astrahan.qtickets.events/278937-premera-detektiv" },
+        { time: "19:05", url: "https://astrahan.qtickets.events/278946-astrakhanskiy-detektiv-premernyy-den" },
       ]
     },
-
-    // ===== Вторник =====
-    {
-      day: "Вт", date: "03.12",
-      times: [
-        { time: "17:30", url: "https://example.com/bilet-0312-1730" },
-        { time: "20:30", url: "https://example.com/bilet-0312-2030" },
-      ]
-    },
-
-    // ===== Четверг =====
-    {
-      day: "Чт", date: "05.12",
-      times: [
-        { time: "19:00", url: "https://example.com/bilet-0512-1900" },
-      ]
-    },
-
-    // ===== Суббота =====
-    {
-      day: "Сб", date: "07.12",
-      times: [
-        { time: "14:00", url: "https://example.com/bilet-0712-1400" },
-        { time: "17:30", url: "https://example.com/bilet-0712-1730" },
-        { time: "20:30", url: "https://example.com/bilet-0712-2030" },
-      ]
-    },
-
+    
   ],
 
 };
